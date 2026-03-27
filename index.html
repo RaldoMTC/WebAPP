@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Surxrat Mini App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        .user-info {
+            background: #f0f0f0;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 12px;
+            cursor: pointer;
+        }
+        button:active {
+            transform: scale(0.98);
+        }
+        .danger {
+            background: #dc2626;
+        }
+        .status {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            display: none;
+        }
+        .status.show {
+            display: block;
+        }
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔥 Surxrat v5</h1>
+        <p style="color: #666; margin-bottom: 16px;">Telegram Mini App Demo</p>
+        
+        <div class="user-info" id="userInfo">
+            Loading user data...
+        </div>
+        
+        <button id="btnShowAlert">Show Alert</button>
+        <button id="btnClose" class="danger">Close Mini App</button>
+        
+        <div id="status" class="status"></div>
+    </div>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+        // Inisialisasi Telegram WebApp
+        const tg = window.Telegram.WebApp;
+        
+        // Expand ke full screen
+        tg.expand();
+        
+        // Tampilkan tombol Close bawaan Telegram
+        tg.MainButton.setText("✅ Premium Access");
+        tg.MainButton.show();
+        
+        // Ambil data user dari Telegram
+        const user = tg.initDataUnsafe?.user;
+        const userInfoDiv = document.getElementById('userInfo');
+        
+        if (user) {
+            userInfoDiv.innerHTML = `
+                <strong>👤 User Info:</strong><br>
+                Nama: ${user.first_name} ${user.last_name || ''}<br>
+                Username: @${user.username || 'gak ada'}<br>
+                ID: ${user.id}<br>
+                Lang: ${user.language_code || 'id'}
+            `;
+        } else {
+            userInfoDiv.innerHTML = `⚠️ Buka dari Telegram biar dapet data user`;
+        }
+        
+        // Tombol Show Alert
+        document.getElementById('btnShowAlert').onclick = () => {
+            tg.showAlert(`Halo ${user?.first_name || 'User'}! Ini alert dari Mini App`);
+        };
+        
+        // Tombol Close
+        document.getElementById('btnClose').onclick = () => {
+            tg.close();
+        };
+        
+        // MainButton (Premium Access) diklik
+        tg.MainButton.onClick(() => {
+            tg.showAlert("🔐 Premium feature: Ini nanti lo konekin ke backend buat cek pembayaran");
+        });
+        
+        // Kasih tau Telegram kalo app udah ready
+        tg.ready();
+    </script>
+</body>
+</html>
